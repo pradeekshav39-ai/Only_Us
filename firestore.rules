@@ -1,0 +1,43 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isMember() {
+      return request.auth != null &&
+        request.auth.uid in [
+          'os4AGCScL5hb0EOf2LrmQ40xFid2',
+          '4wNhrRNHBxP7yOqRuTdmAMfdRJo2'
+        ];
+    }
+
+    function validRoom(roomId) {
+      return roomId == '4wNhrRNHBxP7yOqRuTdmAMfdRJo2'
+          || roomId == 'os4AGCScL5hb0EOf2LrmQ40xFid2';
+    }
+
+    match /users/{uid} {
+      allow read, write:
+        if isMember() && request.auth.uid == uid;
+
+      match /saved/{savedId} {
+        allow read, write:
+          if isMember() && request.auth.uid == uid;
+      }
+    }
+
+    match /rooms/{roomId}/{collectionName}/{itemId} {
+      allow read:
+        if isMember() && validRoom(roomId);
+
+      allow create:
+        if isMember()
+        && validRoom(roomId)
+        && request.resource.data.sender == request.auth.uid;
+
+      allow update, delete:
+        if isMember() && validRoom(roomId);
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Only Us - Private Space",
+  "short_name": "Only Us",
+  "description": "A little private space for two.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#f5c6d9",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

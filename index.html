@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Only Us 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="rose" data-wallpaper="soft">
+
+  <!-- LOGIN PAGE -->
+  <section id="authView" class="login-page">
+    <div class="login-card">
+      <div class="login-icon">💗</div>
+      <h1>Only Us</h1>
+      <p>A little space for just the two of us.</p>
+
+      <form id="loginForm">
+        <input
+          type="email"
+          id="email"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" class="primary-btn" id="loginBtn">
+          Enter our space 💌
+        </button>
+      </form>
+
+      <p class="login-notice">
+        A private space for invited members only.
+      </p>
+      <p id="authError" class="error-message" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="appView" class="app-container hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">💗</span>
+        <div>
+          <h2>Only Us</h2>
+          <small>our little world</small>
+        </div>
+      </div>
+
+      <nav id="nav" class="navigation">
+        <button type="button" class="nav-btn active" data-page="home">🏡 Home</button>
+        <button type="button" class="nav-btn" data-page="chat">💬 Chat</button>
+        <button type="button" class="nav-btn" data-page="notes">🌷 Our Space</button>
+        <button type="button" class="nav-btn" data-page="saved">💝 Saved Memories</button>
+        <button type="button" class="nav-btn" data-page="archive">📦 Archive</button>
+        <button type="button" class="nav-btn" data-page="profile">👤 Profile</button>
+        <button type="button" class="nav-btn" data-page="settings">⚙️ Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div id="myMiniProfile" class="mini-profile">
+          <span class="mini-avatar">♡</span>
+          <span>Your profile</span>
+        </div>
+
+        <div class="online-indicator">
+          <span class="online-dot"></span>
+          <span>Our private space</span>
+        </div>
+
+        <button type="button" id="logoutBtn" class="logout-btn">
+          ↪ Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HOME PAGE -->
+      <section class="page active" id="homePage" data-page-content="home">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">WELCOME TO OUR WORLD</p>
+            <h1>Hey, welcome back! 💗</h1>
+            <p>Your little corner of happiness.</p>
+          </div>
+          <div class="header-decoration">🌸</div>
+        </header>
+
+        <div class="hero-card">
+          <div class="hero-content">
+            <p class="eyebrow">JUST THE TWO OF US</p>
+            <h2>Our little world,<br>our little memories.</h2>
+            <p>Every moment becomes special when we keep it together.</p>
+            <button type="button" class="primary-btn" data-page="chat">
+              Say something 💌
+            </button>
+          </div>
+          <div class="hero-decoration">💕</div>
+        </div>
+
+        <div class="section-heading">
+          <h2>How are you feeling today?</h2>
+          <p>Choose your mood.</p>
+        </div>
+
+        <div class="mood-grid">
+          <button type="button" class="mood-btn" data-mood="Happy"><span>😊</span> Happy</button>
+          <button type="button" class="mood-btn" data-mood="Loved"><span>🥰</span> Loved</button>
+          <button type="button" class="mood-btn" data-mood="Sleepy"><span>😴</span> Sleepy</button>
+          <button type="button" class="mood-btn" data-mood="Sad"><span>🥺</span> Sad</button>
+          <button type="button" class="mood-btn" data-mood="Excited"><span>🤩</span> Excited</button>
+          <button type="button" class="mood-btn" data-mood="Calm"><span>🌿</span> Calm</button>
+        </div>
+
+        <div class="home-stats">
+          <div class="stat-card">
+            <span>💬</span>
+            <h3 id="messageCount">0</h3>
+            <p>Messages</p>
+          </div>
+          <div class="stat-card">
+            <span>📝</span>
+            <h3 id="noteCount">0</h3>
+            <p>Little notes</p>
+          </div>
+          <div class="stat-card">
+            <span>💗</span>
+            <h3 id="memoryCount">0</h3>
+            <p>Memories</p>
+          </div>
+        </div>
+
+        <div class="home-bottom-grid">
+          <div class="content-card">
+            <div class="card-heading">
+              <h3>🌷 Our Day</h3>
+              <span>Daily check-in</span>
+            </div>
+            <p>Share how your day went and keep a little memory of it.</p>
+            <button type="button" class="secondary-btn" data-page="notes">
+              Open Our Day →
+            </button>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <h3>💌 A little reminder</h3>
+            </div>
+            <p>Small moments can become the sweetest memories.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT PAGE -->
+      <section class="page" id="chatPage" data-page-content="chat">
+        <header class="page-header chat-header">
+          <div>
+            <p class="eyebrow">OUR PRIVATE CONVERSATION</p>
+            <h1>Our Chat 💬</h1>
+            <p id="typingStatus">A place for our little talks.</p>
+            <small id="chatPresence" class="presence-label"></small>
+          </div>
+          <div class="chat-header-actions">
+            <button type="button" id="clearChatBtn" class="icon-btn" title="Clear chat">🗑️</button>
+          </div>
+        </header>
+
+        <div class="chat-search">
+          <span>🔍</span>
+          <input type="search" id="chatSearch" placeholder="Search messages...">
+        </div>
+
+        <div class="pinned-message" id="pinnedMessage">
+          <span>📌</span>
+          <div>
+            <strong>Pinned message</strong>
+            <p id="pinnedText">No pinned message yet.</p>
+          </div>
+        </div>
+
+        <div class="chat-container" id="chatMessages">
+          <div class="chat-empty">
+            <span>💗</span>
+            <h3>Your conversation starts here</h3>
+            <p>Send your first message!</p>
+          </div>
+        </div>
+
+        <div id="replyPreview" class="reply-preview" hidden>
+          <div>
+            <strong>Replying to</strong>
+            <p id="replyText"></p>
+          </div>
+          <button type="button" id="cancelReplyBtn">✕</button>
+        </div>
+
+        <form id="messageForm" class="message-composer">
+          <div class="composer-tools">
+            <label for="chatPhoto" class="icon-btn" title="Send photo">📷</label>
+            <input type="file" id="chatPhoto" accept="image/*" hidden>
+
+            <button type="button" id="recordBtn" class="icon-btn" title="Record voice">🎙️</button>
+            <button type="button" id="emojiBtn" class="icon-btn" title="Emoji">😊</button>
+          </div>
+
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Write something sweet..."
+            autocomplete="off"
+          >
+
+          <button type="submit" class="send-btn" title="Send message">➤</button>
+        </form>
+
+        <div id="emojiTray" class="emoji-tray" hidden>
+          <div class="emoji-tray-header">
+            <strong>Choose your emoji 💗</strong>
+            <button type="button" id="closeEmojiBtn">✕</button>
+          </div>
+
+          <div class="emoji-grid">
+            <button type="button" class="emoji-option">😀</button>
+            <button type="button" class="emoji-option">😃</button>
+            <button type="button" class="emoji-option">😂</button>
+            <button type="button" class="emoji-option">🥹</button>
+            <button type="button" class="emoji-option">😊</button>
+            <button type="button" class="emoji-option">😍</button>
+            <button type="button" class="emoji-option">🥰</button>
+            <button type="button" class="emoji-option">😘</button>
+            <button type="button" class="emoji-option">😎</button>
+            <button type="button" class="emoji-option">🤭</button>
+            <button type="button" class="emoji-option">😭</button>
+            <button type="button" class="emoji-option">🥺</button>
+            <button type="button" class="emoji-option">😴</button>
+            <button type="button" class="emoji-option">🤍</button>
+            <button type="button" class="emoji-option">❤️</button>
+            <button type="button" class="emoji-option">💕</button>
+            <button type="button" class="emoji-option">💗</button>
+            <button type="button" class="emoji-option">💖</button>
+            <button type="button" class="emoji-option">💘</button>
+            <button type="button" class="emoji-option">💝</button>
+            <button type="button" class="emoji-option">✨</button>
+            <button type="button" class="emoji-option">🌸</button>
+            <button type="button" class="emoji-option">🦋</button>
+            <button type="button" class="emoji-option">🌷</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUR SPACE PAGE -->
+      <section class="page" id="spacePage" data-page-content="space">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">A LITTLE PLACE FOR US</p>
+            <h1>Our Space 🌷</h1>
+            <p>Collect little moments and everyday memories.</p>
+          </div>
+        </header>
+
+        <div class="space-shortcuts">
+          <button type="button" class="shortcut-card" data-page="saved">
+            <span>💝</span>
+            <h3>Saved Memories</h3>
+            <p>Our favourite moments.</p>
+          </button>
+
+          <button type="button" class="shortcut-card" data-page="archive">
+            <span>📦</span>
+            <h3>Archive</h3>
+            <p>Little things we saved away.</p>
+          </button>
+
+          <button type="button" class="shortcut-card" data-page="profile">
+            <span>👤</span>
+            <h3>Our Profiles</h3>
+            <p>Know a little more about us.</p>
+          </button>
+        </div>
+
+        <!-- DAILY CHECK-IN -->
+        <div class="content-card daily-card">
+          <div class="section-heading">
+            <h2>☀️ Our Day</h2>
+            <p>A small daily check-in.</p>
+          </div>
+
+          <form id="dayForm">
+            <label for="dayMood">How was your day?</label>
+            <select id="dayMood" required>
+              <option value="">Choose your mood</option>
+              <option value="Amazing 😊">Amazing 😊</option>
+              <option value="Good 🌸">Good 🌸</option>
+              <option value="Normal 🙂">Normal 🙂</option>
+              <option value="Tiring 😴">Tiring 😴</option>
+              <option value="Not so good 🥺">Not so good 🥺</option>
+            </select>
+
+            <label for="dayHighlight">What was the best part?</label>
+            <textarea id="dayHighlight" rows="3" placeholder="Tell us about your day..."></textarea>
+
+            <label for="dayMessage">Anything you want to share?</label>
+            <textarea id="dayMessage" rows="3" placeholder="Write a little something..."></textarea>
+
+            <button type="submit" class="primary-btn">Save today's memory 💗</button>
+          </form>
+        </div>
+
+        <div class="content-card">
+          <div class="section-heading">
+            <h2>Our Daily History</h2>
+            <p>Little memories from different days.</p>
+          </div>
+          <div id="dayEntries" class="entries-list">
+            <p class="empty-message">Your daily memories will appear here.</p>
+          </div>
+        </div>
+
+        <!-- NOTES -->
+        <div class="content-card note-create-card">
+          <div class="section-heading">
+            <h2>💌 Leave a Little Note</h2>
+            <p>Write something to make the other person's day.</p>
+          </div>
+
+          <form id="noteForm">
+            <textarea
+              id="noteInput"
+              rows="4"
+              maxlength="500"
+              placeholder="Write your little note here..."
+              required
+            ></textarea>
+
+            <div class="note-form-footer">
+              <small><span id="noteCharCount">0</span>/500</small>
+              <button type="submit" class="primary-btn">Leave a note 💗</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="content-card">
+          <div class="section-heading">
+            <h2>Little Notes</h2>
+          </div>
+          <div id="notesList" class="notes-list">
+            <p class="empty-message">Your notes will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVED MEMORIES PAGE -->
+      <section class="page" id="savedPage" data-page-content="saved">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">OUR FAVOURITE MOMENTS</p>
+            <h1>Saved Memories 💝</h1>
+            <p>Things we never want to lose.</p>
+          </div>
+        </header>
+
+        <div class="tab-buttons">
+          <button type="button" class="tab-btn active" data-tab="savedPhotos">📷 Photos</button>
+          <button type="button" class="tab-btn" data-tab="savedNotes">💌 Notes</button>
+        </div>
+
+        <div class="tab-content active" id="savedPhotos">
+          <div id="savedPhotosList" class="saved-grid">
+            <p class="empty-message">Your saved photos will appear here.</p>
+          </div>
+        </div>
+
+        <div class="tab-content" id="savedNotes">
+          <div id="savedNotesList" class="notes-list">
+            <p class="empty-message">Your saved notes will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARCHIVE PAGE -->
+      <section class="page" id="archivePage" data-page-content="archive">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">KEEPING LITTLE THINGS SAFE</p>
+            <h1>Our Archive 📦</h1>
+            <p>Notes and memories we've archived.</p>
+          </div>
+        </header>
+
+        <div class="content-card">
+          <div id="archiveList" class="archive-list">
+            <p class="empty-message">Nothing in the archive yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE PAGE -->
+      <section class="page" id="profilePage" data-page-content="profile">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">A LITTLE ABOUT US</p>
+            <h1>Our Profiles 👤</h1>
+            <p>Make this space feel like yours.</p>
+          </div>
+        </header>
+
+        <div class="profile-grid">
+          <div class="content-card profile-card">
+            <div class="profile-avatar default-avatar" id="profileAvatar">♡</div>
+            <h2 id="profileName">Your Profile</h2>
+            <p id="profileEmail">your email</p>
+
+            <form id="profileForm">
+              <label for="displayName">Display name</label>
+              <input type="text" id="displayName" placeholder="Your name" maxlength="40">
+
+              <label for="username">Username</label>
+              <input type="text" id="username" placeholder="yourname" maxlength="24">
+
+              <label for="profileBio">About you</label>
+              <textarea id="profileBio" rows="3" placeholder="Write a little about yourself..." maxlength="200"></textarea>
+
+              <button type="submit" class="primary-btn">Save Profile</button>
+            </form>
+          </div>
+
+          <!-- OUR LITTLE UNIVERSE -->
+          <section class="universe-card" aria-label="Our Little Universe">
+            <div class="universe-sparkle sparkle-one">✦</div>
+            <div class="universe-sparkle sparkle-two">✧</div>
+            <div class="universe-sparkle sparkle-three">✦</div>
+            <div class="universe-heart heart-one">♡</div>
+            <div class="universe-heart heart-two">♥</div>
+
+            <div class="universe-scene" aria-hidden="true">
+              <div class="planet-glow"></div>
+              <div class="saturn-ring"></div>
+              <div class="saturn-planet"><span></span></div>
+              <div class="universe-butterfly">🦋</div>
+              <div class="tiny-star star-a">✦</div>
+              <div class="tiny-star star-b">✧</div>
+              <div class="tiny-star star-c">✦</div>
+            </div>
+
+            <div class="universe-copy">
+              <p class="universe-kicker">A WORLD OF OUR OWN</p>
+              <h2>Our Little Universe <span>♡</span></h2>
+              <div class="universe-underline"></div>
+              <p class="universe-tagline">Two people, one little world.</p>
+              <div class="universe-moments">✦ &nbsp; Made of little moments ✨</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section class="page" id="settingsPage" data-page-content="settings">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">MAKE IT YOURS</p>
+            <h1>Settings ⚙️</h1>
+            <p>Choose how your little world looks.</p>
+          </div>
+        </header>
+
+        <!-- THEMES -->
+        <div class="content-card theme-section">
+          <div class="section-heading">
+            <h2>🎨 Choose Your Theme</h2>
+            <p>Preview a theme and save the one you love.</p>
+          </div>
+
+          <div class="theme-grid">
+            <button type="button" class="theme-card selected" data-theme-choice="rose">
+              <span class="theme-preview rose-preview"></span>
+              <strong>Rose Garden</strong>
+              <small>Soft pink & romantic</small>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="lavender">
+              <span class="theme-preview lavender-preview"></span>
+              <strong>Lavender Dream</strong>
+              <small>Calm & dreamy</small>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="velvet">
+              <span class="theme-preview velvet-preview"></span>
+              <strong>Velvet Love</strong>
+              <small>Deep & elegant</small>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="peach">
+              <span class="theme-preview peach-preview"></span>
+              <strong>Peachy Glow</strong>
+              <small>Warm & cheerful</small>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="sage">
+              <span class="theme-preview sage-preview"></span>
+              <strong>Sage Romance</strong>
+              <small>Natural & peaceful</small>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="midnight">
+              <span class="theme-preview midnight-preview"></span>
+              <strong>Midnight Blue</strong>
+              <small>Cool & modern</small>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="sakura">
+              <span class="theme-preview sakura-preview"></span>
+              <strong>Sakura</strong>
+              <small>Floral & delicate</small>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-choice="dark">
+              <span class="theme-preview dark-preview"></span>
+              <strong>Night Romance</strong>
+              <small>Dark & cozy</small>
+            </button>
+          </div>
+
+          <input type="hidden" id="themeSelect" value="rose">
+
+          <p class="theme-preview-note">
+            ✨ Selecting a theme previews it. Save Settings to keep it.
+          </p>
+        </div>
+
+        <!-- WALLPAPER -->
+        <div class="content-card">
+          <div class="section-heading">
+            <h2>🖼️ Chat Wallpaper</h2>
+            <p>Choose a background for your conversation.</p>
+          </div>
+
+          <select id="wallpaperSelect">
+            <option value="soft">Soft</option>
+            <option value="hearts">Little Hearts</option>
+            <option value="plain">Plain</option>
+          </select>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="content-card">
+          <div class="section-heading">
+            <h2>🔔 Notifications</h2>
+            <p>Choose what notifications you want.</p>
+          </div>
+
+          <label class="setting-option">
+            <span>
+              <strong>Message notifications</strong>
+              <small>Get notified about new messages.</small>
+            </span>
+            <input type="checkbox" id="messageNotifications" checked>
+          </label>
+
+          <label class="setting-option">
+            <span>
+              <strong>Note notifications</strong>
+              <small>Get notified about new notes.</small>
+            </span>
+            <input type="checkbox" id="noteNotifications" checked>
+          </label>
+
+          <label class="setting-option">
+            <span>
+              <strong>Daily reminders</strong>
+              <small>Remember to check in.</small>
+            </span>
+            <input type="checkbox" id="dailyNotifications">
+          </label>
+
+          <button type="button" id="enableNotificationsBtn" class="secondary-btn">
+            Enable Browser Notifications
+          </button>
+        </div>
+
+        <!-- SAVE SETTINGS -->
+        <div class="settings-save-area">
+          <button type="button" id="saveSettingsBtn" class="primary-btn">
+            Save Settings 💗
+          </button>
+          <p id="settingsMessage" class="success-message"></p>
+        </div>
+
+        <!-- ACCOUNT -->
+        <div class="content-card danger-card">
+          <div class="section-heading">
+            <h2>Account</h2>
+            <p>Manage your account access.</p>
+          </div>
+          <button type="button" id="deleteAccountBtn" class="danger-btn">
+            Delete Account
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- APP SCRIPT -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
